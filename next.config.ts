@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
+  // Menandai upgrade keamanan Next.js sudah diterapkan (dipakai `next upgrade`).
+  experimental: {
+    agentUpgrade: "security",
+  },
 };
 
 export default nextConfig;
