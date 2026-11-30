@@ -269,13 +269,19 @@ Konten personal hanya ada di `src/content/site.ts`.
 
 ## Daftar lagu (playlist)
 
-- `site.playlist` → `["/music/lagu.mp3", "/music/lagu-2.mp3"]`. Begitu ada >1 lagu,
+- `site.playlist` → `["/music/lagu-3.mp3", "/music/lagu.mp3", "/music/lagu-2.mp3"]`.
+  Urutan array = urutan putar (bukan nama file); `AudioProvider` mulai dari
+  indeks 0, jadi entri pertama yang diputar. Begitu ada >1 lagu,
   tombol **prev/next otomatis aktif** dan `loop` dimatikan (lagu lanjut sendiri
   saat habis). Terverifikasi: **next** → "Harvey / Her's" (`lagu-2.mp3`) sambil
   tetap diputar, **prev** → kembali ke "Brooklyn Baby".
 - `lagu-2.mp3` (8,06 MB) dari `Her's - Harvey (Official Audio).mp3`. File sumber
   TIDAK punya tag judul/artis dan tanpa cover, jadi tag **ID3v2.3** (TIT2
   "Harvey", TPE1 "Her's") ditulis ulang lewat skrip Node (tanpa ffmpeg).
+- `lagu-3.mp3` (10,4 MB) dari `About You - The 1975.mp3`, ditaruh **pertama**.
+  Tag ID3v2.4 sudah lengkap di file sumber ("About You" / "The 1975" / album
+  "Being Funny In A Foreign Language"), jadi tidak ditulis ulang; tanpa APIC
+  (panel memakai ikon hati). Nama file lama tidak diubah — cukup urutan array.
 - Panel pemutar: kalau sebuah mp3 tidak punya judul, tampil "Tanpa judul"
   (bukan "Memuat…" selamanya).
 
