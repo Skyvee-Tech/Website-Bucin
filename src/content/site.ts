@@ -174,6 +174,10 @@ export const site: SiteContent = {
     { src: "/photos/memori-60.jpg", caption: "Memori ke-60", alt: "Foto kenangan ke-60" },
     { src: "/photos/memori-61.jpg", caption: "Memori ke-61", alt: "Foto kenangan ke-61" },
     { src: "/photos/memori-62.jpg", caption: "Memori ke-62", alt: "Foto kenangan ke-62" },
+    { src: "/photos/memori-63.jpg", caption: "Memori ke-63", alt: "Foto kenangan ke-63" },
+    { src: "/photos/memori-64.jpg", caption: "Memori ke-64", alt: "Foto kenangan ke-64" },
+    { src: "/photos/memori-65.jpg", caption: "Memori ke-65", alt: "Foto kenangan ke-65" },
+    { src: "/photos/memori-66.jpg", caption: "Memori ke-66", alt: "Foto kenangan ke-66" },
   ],
 
   // Isi surat cinta. Pakai "\n\n" untuk memisahkan paragraf.
