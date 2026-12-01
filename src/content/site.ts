@@ -122,6 +122,17 @@ export const site: SiteContent = {
     { src: "/photos/memori-08.jpg", caption: "Memori ke-8", alt: "Foto kenangan ke-8" },
     { src: "/photos/memori-09.jpg", caption: "Memori ke-9", alt: "Foto kenangan ke-9" },
     { src: "/photos/memori-10.jpg", caption: "Memori ke-10", alt: "Foto kenangan ke-10" },
+    // Foto kucing oren (memori-11..20).
+    { src: "/photos/memori-11.jpg", caption: "Tidur pulas di selimut", alt: "Kucing oren tidur pulas di atas selimut biru" },
+    { src: "/photos/memori-12.jpg", caption: "Sembunyi di balik helm", alt: "Kucing oren tidur di bawah helm Honda" },
+    { src: "/photos/memori-13.jpg", caption: "Tidur di atas tikar", alt: "Kucing oren tidur di atas tikar anyaman" },
+    { src: "/photos/memori-14.jpg", caption: "Wajah tenang", alt: "Close-up kucing oren yang tidur dengan mata tertutup" },
+    { src: "/photos/memori-15.jpg", caption: "Meringkuk di tumpukan kain", alt: "Kucing oren meringkuk di atas tumpukan kain" },
+    { src: "/photos/memori-16.jpg", caption: "Ibu dan anak-anaknya", alt: "Induk kucing oren menyusui anak-anaknya" },
+    { src: "/photos/memori-17.jpg", caption: "Anak-anak kucing", alt: "Induk kucing oren tidur bersama anak-anaknya" },
+    { src: "/photos/memori-18.jpg", caption: "Tidur di kaki", alt: "Anak kucing oren tidur di atas kaki" },
+    { src: "/photos/memori-19.jpg", caption: "Tidur di meja", alt: "Kucing oren tidur di dekat kabel di atas meja" },
+    { src: "/photos/memori-20.jpg", caption: "Tali merah", alt: "Kucing oren meringkuk di atas keset dengan tali merah di lehernya" },
   ],
 
   // Isi surat cinta. Pakai "\n\n" untuk memisahkan paragraf.
