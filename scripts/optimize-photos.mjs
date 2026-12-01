@@ -6,7 +6,7 @@
 //   2. Jalankan:  npm run photos
 //
 // Yang dilakukan skrip ini:
-// - HANYA memproses file: memori-01.jpg .. memori-66.jpg, fika.jpg, greshya.jpg
+// - HANYA memproses file: memori-01.jpg .. memori-68.jpg, fika.jpg, greshya.jpg
 //   (pencocokan nama tidak peduli huruf besar/kecil). File lain diabaikan total.
 // - Mengosongkan dulu public/photos/ sebelum menulis hasil baru.
 // - Memutar foto sesuai orientasi EXIF (.rotate()) supaya tidak salah arah.
@@ -31,7 +31,7 @@ const TARGET_BYTES = 300 * 1024; // ~300KB
 
 // Daftar file yang boleh diproses (nama keluaran).
 const memoriNames = Array.from(
-  { length: 66 },
+  { length: 68 },
   (_, i) => `memori-${String(i + 1).padStart(2, "0")}.jpg`,
 );
 

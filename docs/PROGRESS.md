@@ -56,10 +56,10 @@ Konten personal hanya ada di `src/content/site.ts`.
 - `startDate` memakai offset WIB `+07:00`; penghitung menampilkan detik real-time.
 - Section timeline DIHAPUS total (komponen + data).
 - Pipeline foto: `sharp` (devDep) + `scripts/optimize-photos.mjs`; hanya memproses
-  `memori-01..66.jpg`, `fika.jpg`, `greshya.jpg`; `.rotate()` auto-orient; tanpa
+  `memori-01..68.jpg`, `fika.jpg`, `greshya.jpg`; `.rotate()` auto-orient; tanpa
   metadata (EXIF/GPS terhapus); manifest lebar×tinggi di `src/content/`.
 - Galeri = masonry (CSS columns) memakai manifest (anti layout-shift), lightbox
-  swipe dipertahankan. 66 foto; caption mengikuti pola "Memori ke-N".
+  swipe dipertahankan. 68 foto; caption mengikuti pola "Memori ke-N".
 - Section "Buku Nikah Kita": candaan, tanpa lambang negara; emas foil via CSS
   gradient; buka 3D (perspective+rotateY); `aria-expanded`; reduced-motion = fade;
   data opsional (tempat/tanggal lahir, julukan) dibiarkan TODO.
