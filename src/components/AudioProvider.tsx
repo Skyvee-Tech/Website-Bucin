@@ -53,7 +53,10 @@ export default function AudioProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const tracks = useMemo(() => site.playlist.map((p) => withBase(p)), []);
+  const tracks = useMemo(
+    () => site.playlist.map((track) => withBase(track.src)),
+    [],
+  );
   const total = tracks.length;
 
   const audioRef = useRef<HTMLAudioElement | null>(null);

@@ -2,15 +2,16 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { site } from "@/content/site";
 import { useAudio } from "./AudioProvider";
 import { useReducedMotionSafe } from "@/lib/useReducedMotionSafe";
 
 // ---------------------------------------------------------------------------
 // MusicPanel — panel pemutar musik (muncul di atas tombol musik).
 // ---------------------------------------------------------------------------
-// Isi: cover art (dari tag ID3 file mp3), judul/artis, posisi lagu yang bisa
-// digeser, dan tombol prev / play-pause / next. Kalau hanya ada satu lagu,
-// tombol maju/mundur dinonaktifkan.
+// Isi: cover art (dari tag ID3 file mp3), judul/artis, catatan singkat,
+// posisi lagu yang bisa digeser, dan tombol prev / play-pause / next. Kalau
+// hanya ada satu lagu, tombol maju/mundur dinonaktifkan.
 
 function formatTime(t: number): string {
   if (!Number.isFinite(t) || t < 0) t = 0;
@@ -34,6 +35,7 @@ export default function MusicPanel({ open }: { open: boolean }) {
   const {
     playing,
     meta,
+    index,
     currentTime,
     duration,
     hasPrev,
@@ -44,6 +46,7 @@ export default function MusicPanel({ open }: { open: boolean }) {
     seek,
   } = useAudio();
   const reduce = useReducedMotionSafe();
+  const note = site.playlist[index]?.note?.trim();
 
   // Posisi yang sedang digeser (null = ikut waktu asli). Dipakai supaya nilai
   // "timeupdate" tidak menarik thumb kembali saat pengguna menggeser.
@@ -95,6 +98,12 @@ export default function MusicPanel({ open }: { open: boolean }) {
               </p>
             </div>
           </div>
+
+          {note ? (
+            <p className="mt-2 border-l-2 border-primary/40 pl-2 text-[0.7rem] leading-relaxed text-foreground/70">
+              {note}
+            </p>
+          ) : null}
 
           <input
             type="range"

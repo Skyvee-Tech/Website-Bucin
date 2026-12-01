@@ -31,6 +31,12 @@ export type Birthday = {
   date: string; // "YYYY-MM-DD"; bulan & tanggal dipakai, tahun untuk validasi
 };
 
+// Satu lagu di playlist. `note` = cerita singkat kenapa lagu ini ada di sini.
+export type PlaylistTrack = {
+  src: string;
+  note?: string;
+};
+
 // Satu orang dalam "Buku Nikah Kita".
 export type BookPerson = {
   label: string; // contoh: "Yang Tercinta" / "Yang Mencintai"
@@ -67,9 +73,9 @@ export type SiteContent = {
   marriageBook: MarriageBook;
   quotes: Quotes; // section "Kata-kata" (kini di dalam Surat untukmu)
   closingLetter: string[]; // teks penutup di akhir halaman (per paragraf)
-  // Daftar lagu (file .mp3 di /public/music). Judul/artis/cover dibaca dari tag
-  // ID3 masing-masing file. Satu entri = tombol maju/mundur dinonaktifkan.
-  playlist: string[];
+  // Daftar lagu latar (file .mp3 di /public/music). Urutan array = urutan putar.
+  // `note` = cerita singkat (1-2 kalimat) yang tampil di panel pemutar.
+  playlist: PlaylistTrack[];
   // Ulang tahun (tanggal dari "Buku Nikah" di bawah).
   birthdays: Birthday[];
   // App ID OneSignal — PUBLIK, aman di-commit. API key TIDAK di sini.
@@ -179,9 +185,22 @@ export const site: SiteContent = {
     "Hard work don't scare me. I'll get my hands dirty, bleed a little, sweat a lot, and still won't quit. That's just me. Built to grind, build to endure, built to never give up.",
   ],
 
-  // Daftar lagu latar (file .mp3 di public/music/). Tambah entri baru kalau
-  // mau lebih dari satu lagu — tombol maju/mundur otomatis aktif.
-  playlist: ["/music/lagu-3.mp3", "/music/lagu.mp3", "/music/lagu-2.mp3"],
+  // Daftar lagu latar (file .mp3 di public/music/). Urutan array = urutan putar.
+  // Isi `note` dengan cerita singkat; kalau kosong, panel tidak menampilkannya.
+  playlist: [
+    {
+      src: "/music/lagu-3.mp3",
+      note: "Lagu pertama di halaman ini. Soal rindu yang tidak bisa dijelaskan, dan seseorang yang selalu ingin dicari.",
+    },
+    {
+      src: "/music/lagu.mp3",
+      note: "Untuk malam yang pelan dan obrolan yang tak mau selesai. Tenang, hangat, dan selalu terasa seperti pulang.",
+    },
+    {
+      src: "/music/lagu-2.mp3",
+      note: "Sore biasa yang jadi terasa berbeda. Diulang berkali-kali, tetap tidak bosan—seperti cerita kita.",
+    },
+  ],
 
   // Ulang tahun — diambil dari tanggal lahir di "Buku Nikah" di atas.
   birthdays: [

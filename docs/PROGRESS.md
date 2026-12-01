@@ -269,9 +269,10 @@ Konten personal hanya ada di `src/content/site.ts`.
 
 ## Daftar lagu (playlist)
 
-- `site.playlist` → `["/music/lagu-3.mp3", "/music/lagu.mp3", "/music/lagu-2.mp3"]`.
-  Urutan array = urutan putar (bukan nama file); `AudioProvider` mulai dari
-  indeks 0, jadi entri pertama yang diputar. Begitu ada >1 lagu,
+- `site.playlist` → array `{ src, note }`. Urutan array = urutan putar (bukan
+  nama file); `AudioProvider` mulai dari indeks 0, jadi entri pertama yang
+  diputar. `note` = cerita singkat yang tampil di panel pemutar (kosong =
+  tidak ditampilkan). Begitu ada >1 lagu,
   tombol **prev/next otomatis aktif** dan `loop` dimatikan (lagu lanjut sendiri
   saat habis). Terverifikasi: **next** → "Harvey / Her's" (`lagu-2.mp3`) sambil
   tetap diputar, **prev** → kembali ke "Brooklyn Baby".
