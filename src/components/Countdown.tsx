@@ -86,7 +86,7 @@ export default function Countdown() {
           Ulang tahun berikutnya
         </p>
         <h2 className="mt-3 text-[clamp(1.4rem,6vw,2rem)] text-primary">
-          Hari spesial kalian
+          Hari spesial kita
         </h2>
       </SectionReveal>
 
