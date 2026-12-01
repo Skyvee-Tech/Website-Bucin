@@ -18,7 +18,8 @@ const ICON_URL = `${SITE_URL}icons/icon-256.png`;
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
-const dateArg = args.find((a) => a.startsWith("--date="))?.slice(7);
+const dateArg =
+  args.find((a) => a.startsWith("--date="))?.slice(7) || process.env.PUSH_DATE;
 
 function firstName(name: string): string {
   const first = name.split(" ")[0];
@@ -26,7 +27,7 @@ function firstName(name: string): string {
 }
 
 async function main() {
-  const today = dateArg ?? getWibDateKey(new Date());
+  const today = dateArg || getWibDateKey(new Date());
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) {
     throw new Error(`Tanggal tidak valid: ${today}`);
   }

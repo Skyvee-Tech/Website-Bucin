@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "0 17 * * *"
   workflow_dispatch:
+    inputs:
+      date:
+        description: "Uji tanggal WIB (YYYY-MM-DD). Kosongkan untuk hari ini."
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -35,5 +40,6 @@ jobs:
       - name: Kirim kalau hari ini ulang tahun
         env:
           ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          PUSH_DATE: ${{ github.event.inputs.date }}
         # tsx dipakai supaya bisa mengimpor site.ts (satu sumber data).
         run: npx --yes tsx@4.23.15 scripts/birthday-push.ts

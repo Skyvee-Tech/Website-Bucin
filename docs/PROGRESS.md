@@ -301,6 +301,8 @@ Konten personal hanya ada di `src/content/site.ts`.
 - `.github/workflows/birthday-push.yml` (cron 17:00 UTC = 00:00 WIB) memanggil
   `scripts/birthday-push.ts`; API key dari secret `ONESIGNAL_API_KEY`.
   Uji lokal: `npx tsx scripts/birthday-push.ts --dry-run --date=2026-12-06`.
+  Uji kirim: Actions → "Notif ulang tahun" → Run workflow, isi tanggal
+  (mis. 2026-12-06); kosongkan untuk hari ini.
 - Catatan: GitHub mematikan cron setelah 60 hari repo tanpa aktivitas; notif
   hanya sampai ke perangkat yang sudah subscribe & mengizinkan.
 
