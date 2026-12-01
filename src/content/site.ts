@@ -25,6 +25,12 @@ export type Quotes = {
   second: string[]; // kutipan kedua, dipecah per kalimat
 };
 
+// Satu orang yang ulang tahunnya dihitung di halaman.
+export type Birthday = {
+  name: string;
+  date: string; // "YYYY-MM-DD"; bulan & tanggal dipakai, tahun untuk validasi
+};
+
 // Satu orang dalam "Buku Nikah Kita".
 export type BookPerson = {
   label: string; // contoh: "Yang Tercinta" / "Yang Mencintai"
@@ -64,6 +70,10 @@ export type SiteContent = {
   // Daftar lagu (file .mp3 di /public/music). Judul/artis/cover dibaca dari tag
   // ID3 masing-masing file. Satu entri = tombol maju/mundur dinonaktifkan.
   playlist: string[];
+  // Ulang tahun (tanggal dari "Buku Nikah" di bawah).
+  birthdays: Birthday[];
+  // App ID OneSignal — PUBLIK, aman di-commit. API key TIDAK di sini.
+  oneSignalAppId: string;
 };
 
 // ---------------------------------------------------------------------------
@@ -172,6 +182,16 @@ export const site: SiteContent = {
   // Daftar lagu latar (file .mp3 di public/music/). Tambah entri baru kalau
   // mau lebih dari satu lagu — tombol maju/mundur otomatis aktif.
   playlist: ["/music/lagu-3.mp3", "/music/lagu.mp3", "/music/lagu-2.mp3"],
+
+  // Ulang tahun — diambil dari tanggal lahir di "Buku Nikah" di atas.
+  birthdays: [
+    { name: "FIKA ARISTIA PRATAMA", date: "2008-06-02" },
+    { name: "GRESHYA FHAREL IBRAHIM", date: "2006-12-06" },
+  ],
+
+  // OneSignal (Web Push). App ID ini publik; App API Key disimpan di GitHub
+  // Secrets (`ONESIGNAL_API_KEY`) dan hanya dipakai workflow notifikasi.
+  oneSignalAppId: "e24a1bc7-6d7c-440a-8322-be38d3f7dbca",
 };
 
 export default site;

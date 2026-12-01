@@ -285,6 +285,25 @@ Konten personal hanya ada di `src/content/site.ts`.
 - Panel pemutar: kalau sebuah mp3 tidak punya judul, tampil "Tanpa judul"
   (bukan "Memuat…" selamanya).
 
+## Ulang tahun & notifikasi (OneSignal)
+
+- `site.birthdays` — 2 orang, tanggal dari Buku Nikah: Fika 2 Juni 2008,
+  Greshya 6 Desember 2006. Logika murni `src/lib/birthday.ts` (+ test) menghitung
+  ke 00:00 WIB berikutnya, menandai `isToday`, dan format "2 Juni".
+- Section `Countdown` menampilkan 2 kartu "Ulang tahun berikutnya" memakai
+  interval yang sama dengan penghitung bersama (berhenti saat tidak terlihat).
+- Banner hari-H `BirthdayNotice` muncul 600 ms setelah gerbang dibuka dan
+  diingat per hari lewat localStorage (fallback kalau push belum aktif).
+- OneSignal Custom Code: App ID publik di `site.ts`; SDK dimuat hanya di
+  produksi. Worker di `public/push/onesignal/` dengan scope terpisah, jadi
+  `sw.js` PWA TIDAK disentuh. Izin hanya lewat tombol (syarat iOS); di iPhone
+  push hanya bisa dari PWA yang dipasang ke Home Screen.
+- `.github/workflows/birthday-push.yml` (cron 17:00 UTC = 00:00 WIB) memanggil
+  `scripts/birthday-push.ts`; API key dari secret `ONESIGNAL_API_KEY`.
+  Uji lokal: `npx tsx scripts/birthday-push.ts --dry-run --date=2026-12-06`.
+- Catatan: GitHub mematikan cron setelah 60 hari repo tanpa aktivitas; notif
+  hanya sampai ke perangkat yang sudah subscribe & mengizinkan.
+
 ## Polish UI: progress lagu, transisi tema, focus ring
 
 - **Progress lagu terisi**: track `.music-range` diwarnai lewat custom property

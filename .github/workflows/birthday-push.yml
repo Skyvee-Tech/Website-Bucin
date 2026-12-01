@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# Notifikasi ulang tahun lewat OneSignal
+# ---------------------------------------------------------------------------
+# Jalan tiap 00:00 WIB (17:00 UTC). Tanggalnya dicek di script, bukan di cron,
+# jadi mengubah tanggal ulang tahun cukup di src/content/site.ts.
+#
+# Catatan: GitHub mematikan workflow terjadwal setelah 60 hari repo tanpa
+# aktivitas. Kalau itu terjadi, aktifkan lagi dari tab Actions.
+name: Notif ulang tahun
+
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: birthday-push
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Kirim kalau hari ini ulang tahun
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        # tsx dipakai supaya bisa mengimpor site.ts (satu sumber data).
+        run: npx --yes tsx@4.23.15 scripts/birthday-push.ts

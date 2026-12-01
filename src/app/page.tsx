@@ -3,6 +3,7 @@ import OpenGate from "@/components/OpenGate";
 import FloatingControls from "@/components/FloatingControls";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import InstallHint from "@/components/InstallHint";
+import BirthdayNotice from "@/components/BirthdayNotice";
 import Hero from "@/components/Hero";
 import WordMarquee from "@/components/WordMarquee";
 import Countdown from "@/components/Countdown";
@@ -39,6 +40,8 @@ export default function Home() {
       <ServiceWorkerRegister />
       {/* Ajakan "pasang ke layar utama" — muncul setelah gerbang dibuka. */}
       <InstallHint />
+      {/* Banner ulang tahun (hari-H) — fallback kalau push belum aktif. */}
+      <BirthdayNotice />
     </AudioProvider>
   );
 }

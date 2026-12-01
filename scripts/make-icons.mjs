@@ -66,7 +66,12 @@ await sharp(Buffer.from(svg({ size: 512, scale: 0.62 })))
   .png()
   .toFile(path.join(iconsDir, "maskable-512.png"));
 
+// Ikon 256 untuk notifikasi OneSignal (persegi penuh, tanpa sudut transparan).
+await sharp(Buffer.from(svg({ size: 256 })))
+  .png()
+  .toFile(path.join(iconsDir, "icon-256.png"));
+
 console.log(
-  "wrote apple-icon.png + public/icons/{icon-192,icon-512,maskable-512}.png | stroke",
+  "wrote apple-icon.png + public/icons/{icon-192,icon-256,icon-512,maskable-512}.png | stroke",
   strokeWidth,
 );
